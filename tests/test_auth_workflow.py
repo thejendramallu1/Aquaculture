@@ -1,6 +1,8 @@
+import os
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from app import create_admin_account, create_app
 
@@ -231,6 +233,11 @@ class AuthWorkflowTests(unittest.TestCase):
         response = self.admin.get("/healthz")
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.get_json(), {"status": "ok"})
+
+    def test_vercel_requires_a_managed_database_url(self):
+        with patch.dict(os.environ, {"VERCEL": "1", "DATABASE_URL": ""}):
+            with self.assertRaisesRegex(RuntimeError, "DATABASE_URL"):
+                create_app(secret_key="vercel-test-key")
 
 
 if __name__ == "__main__":
