@@ -4,7 +4,7 @@ A server-backed aquaculture feed-matching app with separate sign-in workspaces f
 
 ## Live app
 
-[Open AquaSupply](https://aquaculture-glamet.vercel.app/)
+[Open AquaSupply](https://aquasupply.vercel.app/)
 
 ## Run locally
 
