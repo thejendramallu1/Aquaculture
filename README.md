@@ -2,6 +2,10 @@
 
 A server-backed aquaculture feed-matching app with separate sign-in workspaces for farmers, feed vendors, management, the analysis team, and administrators.
 
+## Live app
+
+[Open AquaSupply](https://aquaculture-glamet.vercel.app/)
+
 ## Run locally
 
 From this folder in PowerShell:
